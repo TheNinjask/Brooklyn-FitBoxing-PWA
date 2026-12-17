@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Brooklyn FitBoxing Videos</title>
+  <meta name="description" content="Browse and play Brooklyn FitBoxing videos by year, month and day." />
+  <meta name="theme-color" content="#191919" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FitBoxing" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1><img class="logo" src="icons/icon-192.png" alt="" width="28" height="28" />Brooklyn FitBoxing</h1>
+      <input id="search" type="search" placeholder="Search videos…" autocomplete="off" aria-label="Search videos" />
+      <button id="refresh" type="button" title="Refresh inventory" aria-label="Refresh inventory">⟳</button>
+    </header>
+
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-view="browse" aria-pressed="true">Videos</button>
+      <button type="button" data-view="playlists" aria-pressed="false">Playlists</button>
+      <button type="button" data-view="offline" id="offline-tab" aria-pressed="false">Offline</button>
+    </nav>
+
+    <p id="status" class="status" role="status"></p>
+    <main id="list" class="view"></main>
+    <main id="playlists" class="view" hidden></main>
+    <main id="offline" class="view" hidden></main>
+  </div>
+
+  <section id="player" class="player" hidden>
+    <div class="player-head">
+      <div class="player-title">
+        <strong id="player-name"></strong>
+        <small id="player-meta"></small>
+      </div>
+      <button id="close" class="icon" type="button" aria-label="Close player">✕</button>
+    </div>
+
+    <video id="video" controls playsinline webkit-playsinline preload="metadata"></video>
+    <audio id="audio" preload="metadata"></audio>
+    <p id="audio-note" class="note" hidden>🎧 Playing as audio, so it keeps going with the screen off or in another app.</p>
+    <p id="player-error" class="note error" hidden></p>
+
+    <div class="controls">
+      <button id="prev" class="ctl" type="button" title="Previous" aria-label="Previous">⏮</button>
+      <button id="next" class="ctl" type="button" title="Next" aria-label="Next">⏭</button>
+      <button id="shuffle" class="ctl" type="button" title="Shuffle" aria-label="Shuffle" aria-pressed="false">🔀</button>
+      <button id="loop" class="ctl" type="button" title="Repeat" aria-label="Repeat: off" aria-pressed="false">🔁</button>
+      <button id="bg-toggle" class="ctl" type="button" title="Play as audio (keeps playing in the background)" aria-pressed="false">🎧</button>
+      <button id="pip" class="ctl" type="button" title="Picture in picture" aria-label="Picture in picture" hidden>⧉</button>
+      <button id="queue-btn" class="ctl" type="button" title="Show the full queue" aria-label="Show the full queue">☰</button>
+    </div>
+
+    <!-- Always visible preview: previous, current, next. Tapping the header or ☰ opens the full queue. -->
+    <div id="queue-panel" class="queue">
+      <button id="queue-head" class="queue-head" type="button"><strong id="queue-title">Queue</strong><span>See all ›</span></button>
+      <ol id="queue-list"></ol>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
